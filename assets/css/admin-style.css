@@ -1,0 +1,320 @@
+/* ─── Manga Chapter Uploader - Admin Styles ─────────────────────────────── */
+
+/* Layout Helpers */
+.mcu-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 24px;
+    margin-top: 0; /* FIX: hapus margin-top agar tidak double-gap di dalam grid */
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+/* mcu-card di luar grid tetap butuh margin-top */
+.wrap > .mcu-card,
+.mcu-upload-page > .mcu-card,
+.mcu-bulk-page > .mcu-card {
+    margin-top: 20px;
+}
+
+.mcu-two-col {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+/* FIX: min-width:0 wajib pada kolom grid agar tabel tidak overflow keluar */
+.mcu-two-col > * {
+    min-width: 0;
+}
+
+/* FIX: Kolom form (kiri) tidak boleh shrink lebih kecil dari kontennya */
+.mcu-col-form {
+    min-width: 0;
+}
+
+.mcu-col-form .mcu-card {
+    /* Pastikan form tidak menyambung ke kolom kanan */
+    word-break: break-word;
+    overflow: hidden;
+}
+
+/* FIX: input di dalam form kolom kiri harus pas dengan lebar kolom, bukan overflow */
+.mcu-col-form .form-table th {
+    width: 80px;
+    padding: 10px 8px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.mcu-col-form .form-table td {
+    padding: 10px 8px;
+    vertical-align: middle;
+}
+
+.mcu-col-form .form-table input[type="text"],
+.mcu-col-form .form-table input[type="number"],
+.mcu-col-form .form-table input[type="email"] {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.mcu-col-form .form-table {
+    margin: 0;
+    width: 100%;
+}
+
+@media (max-width: 1100px) {
+    .mcu-two-col { grid-template-columns: 300px 1fr; }
+}
+
+@media (max-width: 900px) {
+    .mcu-two-col { grid-template-columns: 1fr; }
+}
+
+/* ─── Dashboard ─────────────────────────────────────────────────────────── */
+.mcu-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.stat-box {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.stat-box h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #666;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0;
+    color: #0073aa;
+    line-height: 1;
+}
+
+.mcu-quick-links {
+    margin: 16px 0 24px;
+}
+
+.mcu-quick-links .button {
+    margin-right: 8px;
+}
+
+.mcu-recent-uploads { margin-top: 30px; }
+.mcu-recent-uploads h2 { font-size: 18px; }
+
+/* ─── Forms ──────────────────────────────────────────────────────────────── */
+.mcu-upload-page .form-table th,
+.mcu-bulk-page .form-table th,
+.mcu-settings-page .form-table th {
+    width: 200px;
+    padding: 12px 10px;
+    vertical-align: middle;
+}
+
+.mcu-upload-page .form-table td,
+.mcu-bulk-page .form-table td {
+    padding: 12px 10px;
+    vertical-align: middle;
+}
+
+.mcu-upload-page input[type="text"],
+.mcu-upload-page input[type="number"],
+.mcu-bulk-page input[type="text"],
+.mcu-bulk-page input[type="number"] {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* File input */
+input[type="file"] {
+    padding: 6px 10px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    cursor: pointer;
+    max-width: 420px;
+    width: 100%;
+}
+
+/* Upload type radios */
+.mcu-upload-page input[type="radio"] {
+    margin-right: 4px;
+}
+.mcu-upload-page label + label {
+    margin-left: 16px;
+}
+
+/* ─── Options Box ─────────────────────────────────────────────────────────── */
+.mcu-options-box {
+    background: #f9f9f9;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 16px 0;
+}
+
+.mcu-options-box h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #23282d;
+}
+
+.mcu-options-box label {
+    display: block;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.mcu-options-box input[type="checkbox"] {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.mcu-options-box input[type="range"] {
+    width: 160px;
+    vertical-align: middle;
+    margin: 0 8px;
+}
+
+/* ─── Result Notice ──────────────────────────────────────────────────────── */
+.mcu-notice {
+    padding: 12px 15px;
+    margin: 12px 0;
+    border-left: 4px solid #00a0d2;
+    background: #fff;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.mcu-notice-success { border-left-color: #46b450; }
+.mcu-notice-error   { border-left-color: #dc3232; }
+.mcu-notice-warning { border-left-color: #f56e28; }
+.mcu-notice-info    { border-left-color: #00a0d2; }
+
+/* ─── Button states ──────────────────────────────────────────────────────── */
+.button-large {
+    height: auto !important;
+    padding: 8px 24px !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+}
+
+.button-link-delete {
+    color: #a00 !important;
+}
+.button-link-delete:hover {
+    color: #dc3232 !important;
+}
+
+/* ─── Spinner ────────────────────────────────────────────────────────────── */
+.spinner.is-active {
+    display: inline-block !important;
+    visibility: visible !important;
+    margin: 0;
+}
+
+/* ─── Manage Manga page ──────────────────────────────────────────── */
+.mcu-manage-manga .mcu-card h2 {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.mcu-manage-manga .form-table {
+    margin: 0;
+}
+
+.mcu-manage-manga .form-table th {
+    width: 90px;
+    padding: 8px 10px;
+}
+
+/* FIX: Kolom kanan (daftar manga) tidak overflow keluar grid */
+.mcu-col-list .mcu-card {
+    overflow: hidden;
+}
+
+.mcu-col-list .wp-list-table {
+    width: 100%;
+    table-layout: fixed;
+    margin-top: 0;
+}
+
+/* Proporsi lebar kolom Manga List */
+.mcu-col-list .wp-list-table th:nth-child(1),
+.mcu-col-list .wp-list-table td:nth-child(1) { width: 28%; }
+
+.mcu-col-list .wp-list-table th:nth-child(2),
+.mcu-col-list .wp-list-table td:nth-child(2) { width: 12%; text-align: center; }
+
+.mcu-col-list .wp-list-table th:nth-child(3),
+.mcu-col-list .wp-list-table td:nth-child(3) { width: 25%; }
+
+.mcu-col-list .wp-list-table th:nth-child(4),
+.mcu-col-list .wp-list-table td:nth-child(4) { width: 35%; }
+
+.mcu-col-list .wp-list-table td {
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Kolom Actions: tombol boleh wrap agar tidak terpotong */
+.mcu-col-list .wp-list-table td:nth-child(4) {
+    white-space: normal;
+    overflow: visible;
+}
+
+/* ─── Tables ───────────────────────────────────────────────────── */
+.mcu-recent-uploads table,
+.mcu-manage-manga table {
+    margin-top: 12px;
+}
+
+.mcu-manage-manga td .button {
+    margin-right: 4px;
+}
+
+/* ─── Settings ───────────────────────────────────────────────────────────── */
+.mcu-settings-page .mcu-card {
+    max-width: 760px;
+}
+
+#db-action-result {
+    color: #0073aa;
+    font-style: italic;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 782px) {
+    .mcu-stats-grid { grid-template-columns: 1fr 1fr; }
+
+    .mcu-upload-page input[type="text"],
+    .mcu-upload-page input[type="number"],
+    .mcu-bulk-page input[type="text"] {
+        max-width: 100%;
+    }
+
+    input[type="file"] { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .mcu-stats-grid { grid-template-columns: 1fr; }
+}
